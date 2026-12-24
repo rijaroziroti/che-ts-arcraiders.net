@@ -1,0 +1,100 @@
+---
+interface Props {
+  kind: 'aiming' | 'awareness' | 'matchEsp' | 'stealth' | 'spoofer' | 'quality';
+}
+
+const { kind } = Astro.props;
+---
+
+<div class="pmf-viz" data-kind={kind}>
+  {
+    kind === 'aiming' && (
+      <div class="pmf-viz__panel">
+        <div class="pmf-viz__row">
+          <span class="pmf-viz__label">Softness</span>
+          <span class="pmf-viz__value">78%</span>
+        </div>
+        <div class="pmf-viz__track" aria-hidden="true">
+          <span class="pmf-viz__fill" style="width: 78%" />
+        </div>
+        <div class="pmf-viz__row pmf-viz__row--gate">
+          <span class="pmf-viz__label">Hitbox Gate : ON</span>
+          <span class="pmf-viz__tick" aria-hidden="true" />
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === 'awareness' && (
+      <div class="pmf-viz__panel pmf-viz__panel--split">
+        <div class="pmf-viz__split">
+          <span class="pmf-viz__split-icon pmf-viz__split-icon--ally" aria-hidden="true" />
+          <span class="pmf-viz__split-title">ALLIES</span>
+          <span class="pmf-viz__split-meta">Role + range</span>
+        </div>
+        <div class="pmf-viz__split pmf-viz__split--accent">
+          <span class="pmf-viz__split-icon pmf-viz__split-icon--kit" aria-hidden="true" />
+          <span class="pmf-viz__split-title">KITS</span>
+          <span class="pmf-viz__split-meta pmf-viz__split-meta--hot">0:14 left</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === 'matchEsp' && (
+      <div class="pmf-viz__panel pmf-viz__panel--grid">
+        <div class="pmf-viz__grid-floor" aria-hidden="true" />
+        <div class="pmf-viz__pills">
+          <span class="pmf-viz__pill">ESP Boxes</span>
+          <span class="pmf-viz__pill">Payload 76%</span>
+          <span class="pmf-viz__pill">Flank Path</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === 'stealth' && (
+      <div class="pmf-viz__panel pmf-viz__panel--rows">
+        <div class="pmf-viz__status-row">
+          <span class="pmf-viz__status-icon pmf-viz__status-icon--lock" aria-hidden="true" />
+          <span>OBS / Discord : HIDDEN</span>
+        </div>
+        <div class="pmf-viz__status-row">
+          <span class="pmf-viz__status-icon pmf-viz__status-icon--eye" aria-hidden="true" />
+          <span>Skin Preview : ACTIVE</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === 'spoofer' && (
+      <div class="pmf-viz__panel pmf-viz__panel--checks">
+        <ul class="pmf-viz__checks">
+          <li><span class="pmf-viz__tick" aria-hidden="true" /> Disk rotated</li>
+          <li><span class="pmf-viz__tick" aria-hidden="true" /> MAC refreshed</li>
+          <li><span class="pmf-viz__tick" aria-hidden="true" /> Traces cleared</li>
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    kind === 'quality' && (
+      <div class="pmf-viz__panel pmf-viz__panel--quality">
+        <ol class="pmf-viz__numbered">
+          <li><span>1.</span> Cloud Sync</li>
+          <li><span>2.</span> Warmup Drills</li>
+          <li><span>3.</span> Stable Alt-Tab</li>
+        </ol>
+        <div class="pmf-viz__quality-icons" aria-hidden="true">
+          <span class="pmf-viz__quality-glyph pmf-viz__quality-glyph--cloud" />
+          <span class="pmf-viz__quality-glyph pmf-viz__quality-glyph--speed" />
+        </div>
+      </div>
+    )
+  }
+</div>

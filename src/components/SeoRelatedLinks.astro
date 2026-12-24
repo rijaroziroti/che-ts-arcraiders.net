@@ -1,0 +1,54 @@
+---
+import { ROUTES } from '../utils/path';
+import { checkoutPath } from '../config/checkout';
+import { externalLinkProps } from '../utils/externalLink';
+import { Button } from '@/components/starwind/button';
+
+interface LinkItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title?: string;
+  links?: LinkItem[];
+}
+
+const defaultLinks: LinkItem[] = [
+  { href: '/status/', label: 'status page before checkout' },
+  { href: ROUTES.products, label: 'Open products hub for all tiers' },
+  { href: '/blog/buy-guide/', label: 'Cheat subscription worth it?' },
+  { href: '/blog/lite-vs-pro/', label: 'Compare Lite vs Pro tiers' },
+  { href: '/blog/patch-day/', label: 'ARC Raiders patch-day checklist' },
+  { href: '/blog/external/', label: 'External loader & cloud DMA' },
+  { href: '/blog/map-overlay/', label: 'Court awareness and floor spacing' },
+  { href: '/blog/recoil/', label: 'aim timing practice guide' },
+  { href: '/products/arc-raiders-cheats/pro/', label: 'Open Pro shooting tier' },
+  { href: '/products/arc-raiders-cheats/unlock-all/', label: 'arc raiders skin changer product page' },
+  { href: '/products/arc-raiders-cheats/utilities/', label: 'HWID UGC unlock utility table' },
+  { href: ROUTES.blog, label: 'Read checkout and tier guides' },
+  { href: ROUTES.faq, label: 'Open buying FAQ answers' },
+  { href: ROUTES.reviews, label: 'See product review scores' },
+  { href: '/about/', label: 'About the ARC Raiders Cheats store' },
+  { href: '/support/', label: 'Open Discord support tickets' },
+  { href: '/privacy/', label: 'Read the privacy policy' },
+];
+
+const { title = 'Shop ARC Raiders cheats & guides', links = defaultLinks } = Astro.props;
+const checkout = checkoutPath('arcRaiders');
+const checkoutAttrs = externalLinkProps(checkout);
+---
+
+<aside class="mt-12 rounded-xl border border-border bg-muted/20 p-6" aria-labelledby="seo-related-links-title">
+  <p id="seo-related-links-title" class="text-lg font-semibold normal-case text-foreground">{title}</p>
+  <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+    {links.map((item) => (
+      <li>
+        <a href={item.href} class="text-sm text-primary hover:underline">{item.label}</a>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-6">
+    <Button as="a" href={checkout} variant="primary" size="sm" {...checkoutAttrs}>Go to secure checkout</Button>
+  </div>
+</aside>
